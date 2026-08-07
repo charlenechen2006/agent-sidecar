@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Sidecar — 途中指点</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <main class="demo-stage">
+    <section class="sidecar" aria-label="Computer Use 途中指点窗口">
+      <header class="sidecar__header">
+        <div class="sidecar__mark" aria-hidden="true">⌁</div>
+        <div class="sidecar__identity">
+          <strong>途中指点</strong>
+          <span>Computer Use 正在操作浏览器</span>
+        </div>
+        <span class="sidecar__status" data-status>执行中</span>
+      </header>
+
+      <div class="task-card">
+        <span class="task-card__label">当前操作</span>
+        <div class="task-card__row">
+          <b>填写发布表单，正在选择文章分类</b>
+          <span>3 / 6</span>
+        </div>
+      </div>
+
+      <div class="conversation" data-conversation aria-live="polite">
+        <div class="message message--agent">我已填写标题和摘要。下一步准备选择“创作分享”，然后上传封面。</div>
+        <div class="message message--user">分类改成“小说连载”，封面先不要上传。</div>
+        <div class="conversation__note">已调整操作计划</div>
+        <div class="message message--agent">明白。我会选择“小说连载”，跳过封面，并在最终提交前停下来让你确认。</div>
+        <div class="plan-card"><b>即将继续</b><span>选择“小说连载” · 不上传文件 · 提交前暂停</span></div>
+      </div>
+
+      <form class="composer" data-composer>
+        <div class="quick-actions" aria-label="快捷指令">
+          <button type="button" data-draft="先暂停操作，等我确认。">暂停一下</button>
+          <button type="button" data-draft="不要点击提交，停在确认页面。">提交前停下</button>
+          <button type="button" data-draft="这一步让我来操作，完成后你再继续。">这步我来</button>
+        </div>
+        <div class="composer__row">
+          <textarea rows="1" data-input aria-label="输入指点" placeholder="告诉它要改哪里，或接下来怎么做…"></textarea>
+          <button class="composer__send" data-send type="submit" aria-label="发送指点" disabled>↑</button>
+        </div>
+        <div class="composer__footer">
+          <span>Enter 发送 · Shift + Enter 换行</span>
+          <button class="pause-control" data-pause type="button">Ⅱ 暂停 Computer Use</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script src="src/app.js"></script>
+</body>
+</html>
+
