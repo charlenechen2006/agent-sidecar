@@ -1,0 +1,38 @@
+:root { color-scheme: light dark; font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; color: light-dark(#17211d, #eef5f1); background: light-dark(#eaf2ed, #0d1210); }
+button, textarea { font: inherit; }
+.demo-stage { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.sidecar { width: min(100%, 430px); overflow: hidden; border: 1px solid light-dark(#dce5df, #34413b); border-radius: 20px; background: light-dark(#fff, #18201c); box-shadow: 0 18px 55px rgba(10, 30, 20, .18); }
+.sidecar__header { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid light-dark(#dce5df, #34413b); }
+.sidecar__mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; color: light-dark(#1e8a5d, #50d091); background: light-dark(#f2f7f4, #222c27); font-size: 18px; }
+.sidecar__identity { flex: 1; min-width: 0; }
+.sidecar__identity strong { display: block; font-size: 14px; }
+.sidecar__identity span { color: light-dark(#68736d, #9aa8a1); font-size: 12px; }
+.sidecar__status { display: inline-flex; align-items: center; gap: 6px; color: light-dark(#1e8a5d, #50d091); font-size: 12px; font-weight: 650; }
+.sidecar__status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 15%, transparent); }
+.task-card { padding: 14px 16px 12px; background: light-dark(#f2f7f4, #222c27); }
+.task-card__label { color: light-dark(#68736d, #9aa8a1); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.task-card__row { display: flex; gap: 10px; align-items: flex-start; margin-top: 7px; }
+.task-card__row b { flex: 1; font-size: 13px; line-height: 1.45; }
+.task-card__row span { color: light-dark(#1e8a5d, #50d091); font-size: 12px; white-space: nowrap; }
+.conversation { height: 258px; overflow-y: auto; padding: 15px 16px; display: flex; flex-direction: column; gap: 12px; }
+.message { max-width: 88%; padding: 10px 12px; border-radius: 14px; font-size: 13px; line-height: 1.5; }
+.message--agent { align-self: flex-start; border-bottom-left-radius: 5px; background: light-dark(#f2f7f4, #222c27); }
+.message--user { align-self: flex-end; border-bottom-right-radius: 5px; color: light-dark(#fff, #092418); background: light-dark(#1e8a5d, #50d091); }
+.conversation__note { align-self: center; color: light-dark(#68736d, #9aa8a1); font-size: 11px; }
+.plan-card { padding: 10px; border: 1px solid light-dark(#dce5df, #34413b); border-radius: 13px; background: light-dark(#fff7df, #392f17); }
+.plan-card b, .plan-card span { display: block; }
+.plan-card b { margin-bottom: 3px; font-size: 12px; }
+.plan-card span { color: light-dark(#68736d, #aeb8b3); font-size: 11px; line-height: 1.4; }
+.composer { padding: 12px; border-top: 1px solid light-dark(#dce5df, #34413b); }
+.quick-actions { display: flex; gap: 7px; margin-bottom: 9px; overflow-x: auto; }
+.quick-actions button { padding: 6px 9px; border: 1px solid light-dark(#dce5df, #34413b); border-radius: 9px; color: inherit; background: transparent; white-space: nowrap; font-size: 11px; cursor: pointer; }
+.composer__row { display: flex; gap: 8px; }
+textarea { flex: 1; min-height: 42px; max-height: 90px; resize: none; outline: none; padding: 10px 11px; border: 1px solid light-dark(#dce5df, #34413b); border-radius: 12px; color: inherit; background: light-dark(#f2f7f4, #222c27); font-size: 13px; }
+textarea:focus { border-color: light-dark(#1e8a5d, #50d091); }
+.composer__send { width: 44px; border: 0; border-radius: 12px; color: light-dark(#fff, #092418); background: light-dark(#1e8a5d, #50d091); font-size: 18px; cursor: pointer; }
+.composer__send:disabled { opacity: .42; cursor: default; }
+.composer__footer { display: flex; align-items: center; gap: 8px; margin-top: 9px; color: light-dark(#68736d, #9aa8a1); font-size: 10px; }
+.pause-control { margin-left: auto; padding: 2px; border: 0; color: inherit; background: transparent; font-size: 10px; cursor: pointer; }
+@media (max-width: 460px) { .demo-stage { padding: 12px; } .sidecar { border-radius: 16px; } }
